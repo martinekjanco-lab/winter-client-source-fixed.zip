@@ -1,0 +1,42 @@
+
+name: Build Winter Client
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Winter Client 1.21.11
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Build Winter Client
+        run: gradle clean build
+
+      - name: Upload Winter Client JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: Winter-Client-1.21.11
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 30
