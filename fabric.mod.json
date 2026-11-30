@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "winterclient",
+  "version": "${version}",
+  "name": "Winter Client",
+  "description": "Lightweight icy PvP client: HUD modules, HUD editor, profiles, performance tweaks.",
+  "authors": ["Winter Client"],
+  "license": "MIT",
+  "icon": "assets/winterclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.winterclient.WinterClient"] },
+  "depends": { "fabricloader": ">=0.17.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
+}
